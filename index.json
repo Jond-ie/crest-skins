@@ -1,0 +1,77 @@
+{
+ "format": 1,
+ "skins": [
+  {
+   "id": "midnight",
+   "name": "Midnight",
+   "author": "Jond_ie",
+   "base": "stage",
+   "description": "Deep blue with an ice-blue readout.",
+   "format": 2,
+   "file": "skins/midnight/Midnight.crestskin",
+   "bytes": 421,
+   "sha256": "00e02c0c24a37a554b2d653efc848be16a0eabd3a7e5cd31232b6d2795b30493",
+   "colors": {
+    "accent": "#6FA8FF",
+    "background": "#070B14",
+    "plate": "#0E1424E6",
+    "keys": "#1A2438",
+    "page": "#060A12"
+   }
+  },
+  {
+   "id": "mono",
+   "name": "Mono",
+   "author": "Jond_ie",
+   "base": "fullbleed",
+   "description": "Black and white, nothing else.",
+   "format": 2,
+   "file": "skins/mono/Mono.crestskin",
+   "bytes": 381,
+   "sha256": "aab50688e83b13552cbac1cb4b2dccfa5fad88766253afae04c5e59b89fbeba8",
+   "colors": {
+    "accent": "#FFFFFF",
+    "background": "#000000",
+    "plate": "#0A0A0AE6",
+    "keys": "#F2F2F2",
+    "page": "#000000"
+   }
+  },
+  {
+   "id": "moss",
+   "name": "Moss",
+   "author": "Jond_ie",
+   "base": "crest",
+   "description": "Quiet greens, square cover.",
+   "format": 2,
+   "file": "skins/moss/Moss.crestskin",
+   "bytes": 407,
+   "sha256": "c3e8d77d4e67cf92679aaaaeebe3a652142aa1150446196ef47c2a0dd70d756d",
+   "colors": {
+    "accent": "#7FCB7A",
+    "background": "#08100A",
+    "plate": "#101A12E6",
+    "keys": "#C9D6C4",
+    "page": "#070D08"
+   }
+  },
+  {
+   "id": "sunset",
+   "name": "Sunset",
+   "author": "Jond_ie",
+   "base": "crest",
+   "description": "Warm orange on dark brown.",
+   "format": 2,
+   "file": "skins/sunset/Sunset.crestskin",
+   "bytes": 408,
+   "sha256": "f9ce3f6dc825ddff16477ad05917269a3224fceff6b6ead506ff8bbfe21efec5",
+   "colors": {
+    "accent": "#FF8A3D",
+    "background": "#140B08",
+    "plate": "#1E1210E6",
+    "keys": "#2A1A14",
+    "page": "#120A07"
+   }
+  }
+ ]
+}

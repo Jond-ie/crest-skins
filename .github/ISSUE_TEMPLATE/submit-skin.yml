@@ -1,0 +1,35 @@
+name: Submit a skin
+description: Share a Crest skin for the gallery
+title: "[Skin] "
+labels: ["skin"]
+body:
+  - type: input
+    id: name
+    attributes:
+      label: Skin name
+      description: The "name" in the file.
+    validations:
+      required: true
+  - type: input
+    id: author
+    attributes:
+      label: Author shown in Crest
+      description: A handle is fine. Don't use your real name or contact details.
+    validations:
+      required: true
+  - type: textarea
+    id: file
+    attributes:
+      label: The skin
+      description: Attach the .crestskin file zipped, and a screenshot of Now Playing with it on if you can.
+    validations:
+      required: true
+  - type: checkboxes
+    id: rights
+    attributes:
+      label: Rights
+      options:
+        - label: The pictures and fonts in this skin are mine, or I'm allowed to share them.
+          required: true
+        - label: I agree to this skin being shared in the gallery and in Crest.
+          required: true

@@ -1,0 +1,21 @@
+{
+  "format": 2,
+  "name": "Midnight",
+  "author": "Jond_ie",
+  "description": "Deep blue with an ice-blue readout.",
+  "base": "stage",
+  "colors": {
+    "accent": "#6FA8FF",
+    "background": "#070B14",
+    "plate": "#0E1424E6",
+    "plateEdge": "#6FA8FF33",
+    "keys": "#1A2438",
+    "keyIcons": "#BFD6FF",
+    "lcd": "#8CC0FF",
+    "page": "#060A12",
+    "dock": "#0E1A3380"
+  },
+  "cover": {
+    "radius": 14
+  }
+}

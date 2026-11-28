@@ -1,0 +1,21 @@
+{
+  "format": 2,
+  "name": "Sunset",
+  "author": "Jond_ie",
+  "description": "Warm orange on dark brown.",
+  "base": "deck",
+  "colors": {
+    "accent": "#FF8A3D",
+    "background": "#140B08",
+    "plate": "#1E1210E6",
+    "plateEdge": "#FFB07040",
+    "keys": "#2A1A14",
+    "keyIcons": "#FFB070",
+    "lcd": "#FFB070",
+    "page": "#120A07",
+    "dock": "#2A160E80"
+  },
+  "cover": {
+    "radius": 6
+  }
+}

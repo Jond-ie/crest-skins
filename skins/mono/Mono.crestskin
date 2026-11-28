@@ -1,0 +1,18 @@
+{
+  "format": 2,
+  "name": "Mono",
+  "author": "Jond_ie",
+  "description": "Black and white, nothing else.",
+  "base": "fullbleed",
+  "colors": {
+    "accent": "#FFFFFF",
+    "background": "#000000",
+    "plate": "#0A0A0AE6",
+    "plateEdge": "#FFFFFF22",
+    "keys": "#F2F2F2",
+    "keyIcons": "#000000",
+    "lcd": "#FFFFFF",
+    "page": "#000000",
+    "dock": "#00000099"
+  }
+}

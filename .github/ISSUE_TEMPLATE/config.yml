@@ -1,0 +1,5 @@
+blank_issues_enabled: false
+contact_links:
+  - name: Crest bugs and ideas
+    url: https://github.com/Jond-ie/crest/issues
+    about: Problems with Crest itself go here.

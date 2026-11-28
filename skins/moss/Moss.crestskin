@@ -1,0 +1,21 @@
+{
+  "format": 2,
+  "name": "Moss",
+  "author": "Jond_ie",
+  "description": "Quiet greens, square cover.",
+  "base": "deck",
+  "colors": {
+    "accent": "#7FCB7A",
+    "background": "#08100A",
+    "plate": "#101A12E6",
+    "plateEdge": "#7FCB7A33",
+    "keys": "#C9D6C4",
+    "keyIcons": "#18261A",
+    "lcd": "#9BE39A",
+    "page": "#070D08",
+    "dock": "#12241480"
+  },
+  "cover": {
+    "radius": 0
+  }
+}
