@@ -1,0 +1,37 @@
+/* Crest's player drawn from a skin's colours (preview.js). Shared by the gallery and the Skin Maker. */
+/* the phone: XR proportions (414 × 896) at 300 px */
+.phone { --w: 300px; width: var(--w); flex: none; aspect-ratio: 414 / 896; border-radius: 44px; overflow: hidden; position: relative; isolation: isolate;
+  box-shadow: 0 0 0 9px #111, 0 0 0 10px #2a2a2e, 0 30px 60px -20px rgba(0,0,0,.6); font-family: var(--text); color: #fff; background: #0b0c0f; }
+.phone * { box-sizing: border-box; }
+.ph-status { position: absolute; top: 0; inset-inline: 0; height: 30px; display: flex; justify-content: space-between; align-items: center; padding: 6px 26px 0; font: 600 11px var(--text); z-index: 5; }
+.ph-island { position: absolute; top: 8px; left: 50%; translate: -50% 0; width: 82px; height: 22px; border-radius: 20px; background: #000; z-index: 6; }
+.ph-bg { position: absolute; inset: 0; background-size: cover; background-position: center; z-index: -1; }
+.ph-cover { background: linear-gradient(135deg, #3b4a8a, #b0467a 55%, #f0a04b); position: relative; overflow: hidden; }
+.ph-cover::after { content: "CREST"; position: absolute; left: 10px; bottom: 8px; font: 800 10px var(--display); letter-spacing: .2em; color: rgba(255,255,255,.75); }
+.ph-key { border-radius: 50%; display: grid; place-items: center; flex: none; }
+.ph-key svg, .ph-key img { width: 46%; height: 46%; object-fit: contain; }
+.ph-keys { display: flex; justify-content: center; align-items: center; gap: 18px; }
+.ph-lcd { font-family: "DotGothic16", var(--mono); }
+.ph-wave { display: flex; align-items: center; gap: 1.5px; height: 26px; }
+.ph-wave i { display: block; flex: 1; border-radius: 1px; }
+.ph-dock { position: absolute; left: 10px; right: 10px; bottom: 12px; height: 74px; border-radius: 22px; overflow: hidden;
+  background: rgba(30,30,34,.72); -webkit-backdrop-filter: blur(14px); backdrop-filter: blur(14px); border: 1px solid rgba(255,255,255,.1); }
+.ph-dock-tint { position: absolute; inset: 0; }
+.ph-mini { position: relative; display: flex; align-items: center; gap: 6px; padding: 7px 8px 0; }
+.ph-mini .ph-cover { width: 28px; height: 28px; border-radius: 50%; }
+.ph-mini .ph-cover::after { display: none; }
+.ph-mini-lcd { flex: 1; height: 28px; border-radius: 6px; background: rgba(0,0,0,.45); font-size: 9.5px; padding: 3px 6px; line-height: 1.15; overflow: hidden; white-space: nowrap; }
+.ph-tabs { position: relative; display: flex; justify-content: space-around; padding-top: 7px; font: 700 7.5px var(--text); letter-spacing: .14em; color: rgba(255,255,255,.75); }
+.ph-tabs span:first-child { padding: 3px 9px; border-radius: 8px; background: rgba(255,255,255,.08); }
+
+/* library screen */
+.ph-title { font-weight: 800; font-size: 25px; letter-spacing: -.02em; margin: 56px 16px 8px; }
+.ph-chips { display: flex; gap: 6px; padding: 0 12px 8px; overflow: hidden; }
+.ph-chips span { flex: none; font-weight: 600; font-size: 10.5px; padding: 6px 10px; border-radius: 999px; background: rgba(255,255,255,.07); border: 1px solid rgba(255,255,255,.08); }
+.ph-row { display: flex; align-items: center; gap: 9px; padding: 6px 14px; border-bottom: 1px solid rgba(255,255,255,.06); }
+.ph-row .ph-cover { width: 34px; height: 34px; border-radius: 6px; flex: none; }
+.ph-row .ph-cover::after { display: none; }
+.ph-row b { display: block; font-size: 11.5px; font-weight: 600; }
+.ph-row small { display: block; font-size: 9.5px; color: rgba(255,255,255,.55); }
+
+@media (prefers-reduced-motion: reduce) { .phone * { transition: none !important; } }

@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Make a Crest skin · Jond_ie</title>
+<meta name="description" content="Make a skin for Crest in your browser: colours and layout, with a live preview. Nothing is uploaded.">
+<meta name="theme-color" content="#f2f2f4" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#070708" media="(prefers-color-scheme: dark)">
+<link rel="icon" href="https://jond-ie.github.io/repo/CydiaIcon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500..800&family=DotGothic16&display=swap">
+<link rel="stylesheet" href="https://jond-ie.github.io/repo/assets/pwn.css">
+<link rel="stylesheet" href="https://jond-ie.github.io/repo/assets/site.css">
+<link rel="stylesheet" href="preview.css">
+<link rel="stylesheet" href="maker.css">
+</head>
+<body>
+<a class="skip" href="#maker">Skip to the maker</a>
+<nav class="pill" aria-label="Jond_ie"><a class="pill-home" href="https://jond-ie.github.io/repo/"><img src="https://jond-ie.github.io/repo/assets/mark.svg" alt="" width="26" height="26"><span class="wordmark">Jond_ie</span></a></nav>
+<main class="page">
+  <header class="island hero">
+    <div class="isl-bar"><h1 class="isl-mark"><img src="https://jond-ie.github.io/repo/assets/crest.png" alt="" width="44" height="44"><span class="wordmark">Skin Maker</span></h1><span class="cam" aria-hidden="true"></span></div>
+    <div class="isl-body">
+      <p class="isl-lead">Make a skin for Crest, right here.</p>
+      <p class="isl-sub">Pick a layout and colours, and watch Now Playing change. Download the file and open it in Crest, or share it in the gallery. Everything stays in your browser.</p>
+      <div class="isl-actions"><a class="get" href="#maker">Start</a><a class="alt" href="../">See skins</a></div>
+    </div>
+  </header>
+
+  <div class="maker" id="maker">
+    <section class="preview" aria-label="Preview">
+      <div class="preview-tabs" role="tablist" aria-label="Screen">
+        <button role="tab" aria-selected="true" data-screen="player">Now Playing</button>
+        <button role="tab" aria-selected="false" data-screen="library">Library</button>
+      </div>
+      <div class="phone" id="phone" aria-hidden="true"></div>
+      <p class="preview-note">A close look, not a screenshot: Crest draws the real thing.</p>
+    </section>
+
+    <form class="controls" id="form" autocomplete="off">
+      <section>
+        <h2>Start from</h2>
+        <div class="chips" id="presets"></div>
+        <label class="file-btn">Open a .crestskin<input type="file" id="open" accept=".crestskin,.json,application/json"></label>
+      </section>
+
+      <section>
+        <h2>About</h2>
+        <label class="field"><span>Name</span><input id="name" maxlength="40" required placeholder="My Skin"></label>
+        <label class="field"><span>Author</span><input id="author" maxlength="40" placeholder="a handle, not your real name"></label>
+        <label class="field"><span>One line about it</span><input id="description" maxlength="140" placeholder="Warm orange on dark brown."></label>
+      </section>
+
+      <section>
+        <h2>Layout</h2>
+        <p class="hint">The Now Playing layout the skin sits on. Every control keeps working.</p>
+        <div class="chips" id="layouts" role="radiogroup" aria-label="Layout"></div>
+      </section>
+
+      <section>
+        <h2>Colours</h2>
+        <h3>Now Playing</h3>
+        <div class="colors" id="colors-player"></div>
+        <h3>Every screen</h3>
+        <div class="colors" id="colors-app"></div>
+        <label class="field range"><span>Cover corners <output id="radius-out"></output></span><input type="range" id="radius" min="0" max="60" step="1"></label>
+      </section>
+
+      <section class="finish">
+        <h2>Get it</h2>
+        <ul class="problems" id="problems" aria-live="polite"></ul>
+        <div class="actions">
+          <button type="button" class="act" id="download">Download skin</button>
+          <button type="button" class="act ghost" id="reset">Start over</button>
+        </div>
+        <ol class="steps">
+          <li><b>Try it:</b> AirDrop the file to your iPhone or save it to Files, then open it. Crest installs it and turns it on.</li>
+          <li><b>Share it:</b> <button type="button" class="link" id="zip">download it as a .zip</button>, then <a id="submit" href="https://github.com/Jond-ie/crest-skins/issues/new?template=submit-skin.yml">open a Submit a skin issue</a> on GitHub and attach the zip. Every skin is looked at before it's listed.</li>
+        </ol>
+      </section>
+    </form>
+  </div>
+</main>
+<script src="preview.js"></script>
+<script src="maker.js"></script>
+</body>
+</html>

@@ -4,45 +4,29 @@
     python3 tools/build_index.py           check + write index.json
     python3 tools/build_index.py --check   check only (exit 1 on a problem)
 
-One folder per skin: skins/<id>/<Name>.crestskin, and optionally preview.png or preview.jpg (portrait, about
-300 x 400 px). The checks match what Crest itself accepts, plus a few rules for the gallery.
+One folder per skin: skins/<id>/<Name>.crestskin, nothing else. The checks match what Crest itself accepts, plus a
+few rules for the gallery. Skins are colours, a layout and corners only: no pictures or fonts (and no preview
+pictures), because a crafted image or font could attack the image and font code that runs inside Crest. Only the
+keys listed below are allowed, so nothing else can ride along in a listed skin.
 Standard library only.
 """
-import base64, hashlib, json, re, struct, sys
+import hashlib, json, re, sys
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
-MAX_BYTES = 15 * 1024 * 1024
+MAX_BYTES = 64 * 1024  # a colours-only skin is well under 2 KB
 BASES = {"crest", "deck", "stage", "fullbleed", "minimal"}
 COLOR_KEYS = {"accent", "background", "plate", "plateEdge", "keys", "keyIcons", "lcd", "page", "dock"}
-IMAGE_KEYS = {"background", "plate", "play", "pause", "next", "previous"}
-FONT_KEYS = {"lcd", "title", "app"}
+TOP_KEYS = {"format", "name", "author", "description", "base", "colors", "cover"}
 HEX = re.compile(r"^#?([0-9A-Fa-f]{6}|[0-9A-Fa-f]{8})$")
 ID = re.compile(r"^[a-z0-9][a-z0-9-]{1,39}$")
-
-
-def image_size(data):
-    """(width, height) of a PNG or JPEG, or None."""
-    if data[:8] == b"\x89PNG\r\n\x1a\n" and len(data) >= 24:
-        return struct.unpack(">II", data[16:24])
-    if data[:2] == b"\xff\xd8":
-        i = 2
-        while i + 9 < len(data):
-            if data[i] != 0xFF:
-                return None
-            marker, length = data[i + 1], struct.unpack(">H", data[i + 2:i + 4])[0]
-            if marker in (0xC0, 0xC1, 0xC2):
-                h, w = struct.unpack(">HH", data[i + 5:i + 9])
-                return w, h
-            i += 2 + length
-    return None
 
 
 def check_skin(path):
     problems = []
     raw = path.read_bytes()
     if len(raw) > MAX_BYTES:
-        return None, [f"larger than 15 MB ({len(raw)} bytes)"]
+        return None, [f"larger than 64 KB ({len(raw)} bytes)"]
     try:
         skin = json.loads(raw)
     except ValueError as e:
@@ -68,28 +52,11 @@ def check_skin(path):
             problems.append(f"unknown colour {k}")
         elif v and not HEX.match(str(v)):
             problems.append(f"colours.{k} isn't #RRGGBB or #RRGGBBAA")
-    for k, v in (skin.get("images", {}) or {}).items():
-        if k not in IMAGE_KEYS:
-            problems.append(f"unknown picture {k}")
-        elif v:
-            try:
-                size = image_size(base64.b64decode(v))
-            except ValueError:
-                size = None
-            if not size:
-                problems.append(f"images.{k} isn't a PNG or JPEG")
-            elif max(size) > 4096:
-                problems.append(f"images.{k} is larger than 4096 px")
-    for k, v in (skin.get("fonts", {}) or {}).items():
-        if k not in FONT_KEYS:
-            problems.append(f"unknown font {k}")
-        elif v:
-            try:
-                head = base64.b64decode(v)[:4]
-            except ValueError:
-                head = b""
-            if head not in (b"\x00\x01\x00\x00", b"OTTO", b"true"):
-                problems.append(f"fonts.{k} isn't a TTF or OTF font")
+    for k in skin:
+        if k in ("images", "fonts"):
+            problems.append(f"{k}: skins can't carry pictures or fonts (Crest doesn't load them); remove the \"{k}\" key")
+        elif k not in TOP_KEYS:
+            problems.append(f"unknown key {k}")
     radius = (skin.get("cover", {}) or {}).get("radius")
     if radius is not None and not (isinstance(radius, (int, float)) and 0 <= radius <= 60):
         problems.append("cover.radius must be 0–60")
@@ -121,17 +88,12 @@ def main():
             "description": skin.get("description", ""), "format": skin.get("format", 1),
             "file": f"{where}/{files[0].name}".replace(" ", "%20"),
             "bytes": len(raw), "sha256": hashlib.sha256(raw).hexdigest(),
-            "colors": {k: v for k, v in (skin.get("colors") or {}).items() if k in ("accent", "page", "background", "plate", "keys") and v},
+            "colors": {k: v for k, v in (skin.get("colors") or {}).items() if k in COLOR_KEYS and v},  # every colour: Crest draws the row's preview from them
+            **({"radius": (skin.get("cover") or {})["radius"]} if (skin.get("cover") or {}).get("radius") is not None else {}),
         }
-        for preview in ("preview.png", "preview.jpg"):
-            if (folder / preview).exists():
-                data = (folder / preview).read_bytes()
-                size = image_size(data)
-                if not size or max(size) > 1200 or len(data) > 500_000:
-                    print(f"{where}: {preview} must be a PNG/JPEG up to 1200 px and 500 KB"); failed = True
-                else:
-                    entry["preview"] = f"{where}/{preview}"
-                break
+        extra = [p.name for p in folder.iterdir() if p.suffix != ".crestskin"]
+        if extra:
+            print(f"{where}: only the .crestskin file belongs here, not {', '.join(sorted(extra))}"); failed = True; continue
         entries.append(entry)
     if failed:
         print("problems found: index.json not written" if not check_only else "problems found")

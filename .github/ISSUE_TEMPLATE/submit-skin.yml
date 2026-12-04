@@ -29,7 +29,5 @@ body:
     attributes:
       label: Rights
       options:
-        - label: The pictures and fonts in this skin are mine, or I'm allowed to share them.
-          required: true
         - label: I agree to this skin being shared in the gallery and in Crest.
           required: true

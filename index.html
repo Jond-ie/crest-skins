@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Crest Skins · Jond_ie</title>
+<meta name="description" content="Skins for Crest, the music player for your own songs. See each one on Now Playing, get them in the app, or make your own in the browser.">
+<meta name="theme-color" content="#f2f2f4" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#070708" media="(prefers-color-scheme: dark)">
+<link rel="icon" href="https://jond-ie.github.io/repo/CydiaIcon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500..800&family=DotGothic16&display=swap">
+<link rel="stylesheet" href="https://jond-ie.github.io/repo/assets/pwn.css">
+<link rel="stylesheet" href="https://jond-ie.github.io/repo/assets/site.css">
+<link rel="stylesheet" href="make/preview.css">
+<style>
+.skins { width: min(100% - 32px, 64rem); margin: 3rem auto 4rem; }
+.skins > h2 { font: 700 1.5rem/1.2 var(--display); letter-spacing: -.03em; margin: 0 0 .4rem; }
+.skins > p { color: var(--muted); margin: 0 0 1.8rem; max-width: 40rem; }
+.grid { list-style: none; padding: 0; margin: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(13.5rem, 1fr)); gap: 2.2rem 1.5rem; }
+.skin { display: flex; flex-direction: column; align-items: center; text-align: center; }
+/* the 300 px phone from preview.css, shown at 60 % */
+.frame { --s: .6; width: calc(300px * var(--s)); height: calc(300px * 896 / 414 * var(--s)); margin-bottom: 1.1rem; }
+.frame .phone { text-align: left; transform: scale(var(--s)); transform-origin: top left; box-shadow: 0 0 0 11px #111, 0 0 0 12px #2a2a2e, 0 24px 40px -18px rgba(0,0,0,.55); }
+@media (max-width: 34rem) {
+  .grid { grid-template-columns: 1fr 1fr; gap: 1.8rem .8rem; }
+  .frame { --s: .5; }
+  .seg button { padding: .42rem .55rem; font-size: .72rem; }
+}
+.skin h3 { font: 700 1.15rem/1.2 var(--display); letter-spacing: -.02em; margin: 0; }
+.skin .by { font-size: .85rem; color: var(--muted); margin: .15rem 0 0; }
+.skin .about { font-size: .9rem; color: var(--ink); margin: .35rem 0 .7rem; max-width: 16rem; }
+.row { display: flex; gap: .5rem; align-items: center; flex-wrap: wrap; justify-content: center; }
+.seg { display: inline-flex; padding: 2px; border-radius: 999px; background: var(--hover); border: 1px solid var(--line); }
+.seg button { font: 600 .78rem/1 var(--text); color: var(--muted); background: none; border: 0; padding: .45rem .7rem; border-radius: 999px; cursor: pointer; }
+.seg button[aria-pressed="true"] { background: var(--act); color: var(--act-ink); }
+.dl { font: 600 .82rem var(--text); }
+.empty { color: var(--muted); }
+</style>
+</head>
+<body>
+<nav class="pill" aria-label="Jond_ie"><a class="pill-home" href="https://jond-ie.github.io/repo/"><img src="https://jond-ie.github.io/repo/assets/mark.svg" alt="" width="26" height="26"><span class="wordmark">Jond_ie</span></a></nav>
+<main class="page">
+  <header class="island hero">
+    <div class="isl-bar"><h1 class="isl-mark"><img src="https://jond-ie.github.io/repo/assets/crest.png" alt="" width="44" height="44"><span class="wordmark">Crest Skins</span></h1><span class="cam" aria-hidden="true"></span></div>
+    <div class="isl-body">
+      <p class="isl-lead">Change how Crest looks.</p>
+      <p class="isl-sub">Skins set the colours of the player and every screen, and pick the layout. Get them in Crest under Settings → Skins → Get Skins, or make your own here.</p>
+      <div class="isl-actions"><a class="get" href="make/">Make a skin</a><a class="alt" href="https://jond-ie.github.io/repo/crest/">About Crest</a></div>
+    </div>
+  </header>
+  <section class="skins" aria-labelledby="g">
+    <h2 id="g">In the gallery</h2>
+    <p>Each one was looked at before it was listed. To add yours, make it, then open a <a href="https://github.com/Jond-ie/crest-skins/issues/new?template=submit-skin.yml">Submit a skin</a> issue.</p>
+    <ul class="grid" id="list"><li class="empty">Loading…</li></ul>
+  </section>
+</main>
+<script src="make/preview.js"></script>
+<script>
+"use strict";
+const { esc } = CrestPreview;
+const LAYOUTS = { crest: "Deck", deck: "Deck", stage: "Stage", fullbleed: "Full Bleed", minimal: "Minimal" };
+const list = document.getElementById("list");
+
+function card(entry, skin) {
+  const li = document.createElement("li");
+  li.className = "skin";
+  li.innerHTML = `<div class="frame"><div class="phone" role="img" aria-label="${esc(entry.name)} on Now Playing"></div></div>
+    <h3>${esc(entry.name)}</h3>
+    <p class="by">by ${esc(entry.author || "someone")} · ${LAYOUTS[entry.base] || "Deck"}</p>
+    ${entry.description ? `<p class="about">${esc(entry.description)}</p>` : ""}
+    <div class="row">
+      <span class="seg" role="group" aria-label="Show"><button type="button" data-s="player" aria-pressed="true">Player</button><button type="button" data-s="library" aria-pressed="false">Library</button></span>
+      <a class="dl" href="${esc(entry.file)}" download>Download</a>
+    </div>`;
+  const phone = li.querySelector(".phone");
+  const show = s => {
+    phone.innerHTML = CrestPreview.phone(skin, s);
+    phone.setAttribute("aria-label", `${entry.name} on ${s === "player" ? "Now Playing" : "Library"}`);
+    li.querySelectorAll(".seg button").forEach(b => b.setAttribute("aria-pressed", b.dataset.s === s));
+  };
+  li.querySelectorAll(".seg button").forEach(b => b.addEventListener("click", () => show(b.dataset.s)));
+  show("player");
+  return li;
+}
+
+fetch("index.json").then(r => r.json()).then(async d => {
+  // each skin is a small JSON file: read it for every colour (the list only carries a few)
+  const skins = await Promise.all(d.skins.map(e => fetch(e.file).then(r => r.json()).catch(() => ({ base: e.base, colors: e.colors }))));
+  list.replaceChildren(...d.skins.map((e, i) => card(e, skins[i])));
+}).catch(() => { list.innerHTML = '<li class="empty">Couldn\'t load the list. Try again in a moment.</li>'; });
+</script>
+</body>
+</html>
